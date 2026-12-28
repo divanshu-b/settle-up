@@ -69,7 +69,10 @@ export default function App() {
         <div className="header-right">
           <span className={`live-dot ${live ? 'on' : ''}`} title={live ? 'Live updates connected' : 'Live updates offline'} />
           <span className="muted">{user.name}</span>
-          <button className="ghost" onClick={() => { setToken(null); setUser(null); setDashboard(null); setDetail(null); }}>Log out</button>
+          <button className="ghost" onClick={() => {
+            setToken(null); setUser(null); setDashboard(null); setDetail(null);
+            detailId.current = null; setSearch(''); setSearchResults(null); setError('');
+          }}>Log out</button>
         </div>
       </header>
 
@@ -155,7 +158,7 @@ export default function App() {
 
         <section className="detail">
           {detail ? (
-            <GroupView detail={detail} user={user} refresh={refresh} onError={setError} />
+            <GroupView key={detail.group.id} detail={detail} user={user} refresh={refresh} onError={setError} />
           ) : (
             <div className="card empty">
               <h2>Pick a group</h2>
@@ -267,6 +270,14 @@ function GroupView({ detail, user, refresh, onError }: {
   const expenses = detail.expenses.filter((e) =>
     `${e.description} ${e.category}`.toLowerCase().includes(filter.toLowerCase()));
 
+  const amountValue = parseFloat(amount);
+  const amountValid = Number.isFinite(amountValue) && amountValue > 0;
+  const customTotal = detail.members.reduce(
+    (sum, m) => sum + (parseFloat(custom[m.id] || '0') || 0), 0);
+  const customValid = splitType === 'equal'
+    || (amountValid && Math.abs(customTotal - amountValue) < 0.005);
+  const expenseValid = description.trim().length > 0 && amountValid && customValid;
+
   return (
     <>
       <div className="card">
@@ -316,18 +327,29 @@ function GroupView({ detail, user, refresh, onError }: {
             <option value="equal">Split equally</option>
             <option value="custom">Custom amounts</option>
           </select>
-          <button className="primary" onClick={addExpense} disabled={!description || !amount}>Add expense</button>
+          <button className="primary" onClick={addExpense} disabled={!expenseValid}>Add expense</button>
         </div>
+        {amount && !amountValid && (
+          <p className="muted small" style={{ marginTop: 8 }}>Enter an amount greater than ₹0.</p>
+        )}
         {splitType === 'custom' && (
-          <div className="form-grid" style={{ marginTop: 10 }}>
-            {detail.members.map((m) => (
-              <label key={m.id} className="custom-share">
-                {m.name}
-                <input placeholder="₹ share" inputMode="decimal" value={custom[m.id] ?? ''}
-                  onChange={(e) => setCustom({ ...custom, [m.id]: e.target.value })} />
-              </label>
-            ))}
-          </div>
+          <>
+            <div className="form-grid" style={{ marginTop: 10 }}>
+              {detail.members.map((m) => (
+                <label key={m.id} className="custom-share">
+                  {m.name}
+                  <input placeholder="₹ share" inputMode="decimal" value={custom[m.id] ?? ''}
+                    onChange={(e) => setCustom({ ...custom, [m.id]: e.target.value })} />
+                </label>
+              ))}
+            </div>
+            <p className="muted small" style={{ marginTop: 8 }}>
+              Shares add up to {inr(Math.round(customTotal * 100))}
+              {amountValid && !customValid
+                ? ` — they must match the ${inr(Math.round(amountValue * 100))} total.`
+                : amountValid ? ' — matches the total. ✓' : '.'}
+            </p>
+          </>
         )}
       </div>
 
