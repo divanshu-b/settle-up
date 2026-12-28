@@ -7,11 +7,10 @@ add expenses with equal or custom splits, and SettleUp continuously computes net
 balances and the minimal set of payments that settles everyone — updating live
 for all members over WebSockets.
 
-![SettleUp dashboard](docs/screenshots/dashboard.png)
-
-![Group balances and fewest-payments settle-up](docs/screenshots/group.png)
-
-<p align="center"><img src="docs/screenshots/mobile.png" alt="SettleUp on mobile" width="300"></p>
+> **Demo snapshot** (seeded data, one-click login): you're owed **₹6,103.66**,
+> you owe **₹1,987.50**, net **+₹4,116.16** across the Goa Trip and Flatmates
+> groups — and the Goa Trip settles in exactly **3 transfers** instead of
+> everyone paying everyone (see [the algorithm](#the-debt-simplification-algorithm)).
 
 ## Try it
 
@@ -31,7 +30,7 @@ for all members over WebSockets.
 - 📊 Dashboard: you owe / you're owed, spending by category, monthly spend, activity feed
 - 🔎 Search expenses across all your groups; filter within a group
 - ⚡ **Real-time updates** via Socket.IO — when anyone adds an expense, everyone's screen refreshes
-- 📱 Mobile-responsive UI; empty-state onboarding for new users
+- 📱 Mobile-responsive, **installable PWA** (manifest + network-first service worker; app shell works offline); empty-state onboarding for new users
 - 🐳 Production single-port mode (API + frontend + WebSockets on one port), Dockerfile + compose
 
 ## Architecture
@@ -200,7 +199,8 @@ CI (GitHub Actions) runs install → test → build on every push and PR.
 - [ ] Receipt photo upload + OCR amount extraction
 - [ ] Email/push reminders for outstanding balances
 - [ ] Postgres adapter for multi-instance deployments
-- [ ] PWA install + offline expense entry
+- [x] PWA install (manifest + service worker)
+- [ ] Offline expense entry with sync
 
 ## License
 

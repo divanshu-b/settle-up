@@ -1,0 +1,13 @@
+{
+  "name": "SettleUp — split group expenses",
+  "short_name": "SettleUp",
+  "description": "Split group expenses and settle up in the fewest possible payments.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0e7a5f",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
