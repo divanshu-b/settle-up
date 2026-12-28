@@ -238,7 +238,7 @@ export function createApp(db: Db): CreatedApp {
     if (groupId === null) return;
     const { description, category, amountCents, paidBy, splitType, memberIds: splitMembers, splits } = req.body ?? {};
     if (!description || !Number.isInteger(amountCents) || amountCents <= 0) {
-      return bad(res, 'description and a positive integer amountCents are required');
+      return bad(res, 'a description and an amount greater than zero are required');
     }
     const members = memberIds(groupId);
     const payer = Number(paidBy ?? req.user!.id);
@@ -300,7 +300,7 @@ export function createApp(db: Db): CreatedApp {
     if (groupId === null) return;
     const { fromUserId, toUserId, amountCents } = req.body ?? {};
     if (!Number.isInteger(amountCents) || amountCents <= 0) {
-      return bad(res, 'a positive integer amountCents is required');
+      return bad(res, 'an amount greater than zero is required');
     }
     const members = memberIds(groupId);
     if (!members.includes(Number(fromUserId)) || !members.includes(Number(toUserId))) {

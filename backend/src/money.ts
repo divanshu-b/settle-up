@@ -27,7 +27,7 @@ export interface Transfer {
  */
 export function splitEqually(amountCents: number, userIds: number[]): SplitShare[] {
   if (!Number.isInteger(amountCents) || amountCents <= 0) {
-    throw new Error('amountCents must be a positive integer');
+    throw new Error('amount must be greater than zero');
   }
   if (userIds.length === 0) throw new Error('at least one member is required');
   if (new Set(userIds).size !== userIds.length) throw new Error('duplicate member in split');
@@ -47,14 +47,14 @@ export function validateCustomSplit(amountCents: number, shares: SplitShare[]): 
   let sum = 0;
   for (const share of shares) {
     if (!Number.isInteger(share.amountCents) || share.amountCents < 0) {
-      throw new Error('each share must be a non-negative integer number of cents');
+      throw new Error('each share must be zero or more');
     }
     if (seen.has(share.userId)) throw new Error('duplicate member in split');
     seen.add(share.userId);
     sum += share.amountCents;
   }
   if (sum !== amountCents) {
-    throw new Error(`shares sum to ${sum} but expense total is ${amountCents}`);
+    throw new Error(`shares add up to ₹${(sum / 100).toFixed(2)} but the expense total is ₹${(amountCents / 100).toFixed(2)}`);
   }
   return shares.filter((s) => s.amountCents > 0);
 }

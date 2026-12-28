@@ -25,7 +25,7 @@ describe('validateCustomSplit', () => {
     ])).toHaveLength(2);
   });
   it('rejects shares that do not sum to the total', () => {
-    expect(() => validateCustomSplit(1000, [{ userId: 1, amountCents: 999 }])).toThrow(/sum/);
+    expect(() => validateCustomSplit(1000, [{ userId: 1, amountCents: 999 }])).toThrow(/add up to ₹9.99/);
   });
 });
 
