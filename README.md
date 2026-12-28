@@ -7,9 +7,11 @@ add expenses with equal or custom splits, and SettleUp continuously computes net
 balances and the minimal set of payments that settles everyone — updating live
 for all members over WebSockets.
 
-<!-- Screenshots: add dashboard + group view captures here -->
-<!-- ![Dashboard](docs/screenshots/dashboard.png) -->
-<!-- ![Group balances](docs/screenshots/group.png) -->
+![SettleUp dashboard](docs/screenshots/dashboard.png)
+
+![Group balances and fewest-payments settle-up](docs/screenshots/group.png)
+
+<p align="center"><img src="docs/screenshots/mobile.png" alt="SettleUp on mobile" width="300"></p>
 
 ## Try it
 
